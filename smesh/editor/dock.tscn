@@ -1,0 +1,288 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1smeshdock0001"]
+
+[ext_resource type="Script" path="res://addons/smesh/editor/dock.gd" id="1"]
+
+[sub_resource type="ButtonGroup" id="ModeGroup"]
+
+[sub_resource type="ButtonGroup" id="XformGroup"]
+
+[node name="Smesh" type="VBoxContainer"]
+script = ExtResource("1")
+theme_override_constants/separation = 4
+
+[node name="Tools" type="HBoxContainer" parent="."]
+theme_override_constants/separation = 8
+
+[node name="PrimGroup" type="VBoxContainer" parent="Tools"]
+
+[node name="L" type="Label" parent="Tools/PrimGroup"]
+text = "Add"
+
+[node name="Grid" type="GridContainer" parent="Tools/PrimGroup"]
+columns = 2
+
+[node name="BlockButton" type="Button" parent="Tools/PrimGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Block"
+text = "Box"
+
+[node name="WedgeButton" type="Button" parent="Tools/PrimGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Wedge"
+text = "Wdg"
+
+[node name="CylinderButton" type="Button" parent="Tools/PrimGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Cylinder"
+text = "Cyl"
+
+[node name="SphereButton" type="Button" parent="Tools/PrimGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Sphere"
+text = "Sph"
+
+[node name="S1" type="VSeparator" parent="Tools"]
+
+[node name="SelectGroup" type="VBoxContainer" parent="Tools"]
+unique_name_in_owner = true
+
+[node name="L" type="Label" parent="Tools/SelectGroup"]
+text = "Select"
+
+[node name="Grid" type="GridContainer" parent="Tools/SelectGroup"]
+columns = 2
+
+[node name="ObjectButton" type="Button" parent="Tools/SelectGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ModeGroup")
+tooltip_text = "Object"
+text = "Obj"
+
+[node name="VertexButton" type="Button" parent="Tools/SelectGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_group = SubResource("ModeGroup")
+tooltip_text = "Vertex"
+text = "Vtx"
+
+[node name="EdgeButton" type="Button" parent="Tools/SelectGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_group = SubResource("ModeGroup")
+tooltip_text = "Edge"
+text = "Edg"
+
+[node name="FaceButton" type="Button" parent="Tools/SelectGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_group = SubResource("ModeGroup")
+tooltip_text = "Face"
+text = "Fac"
+
+[node name="S2" type="VSeparator" parent="Tools"]
+
+[node name="GizmoGroup" type="VBoxContainer" parent="Tools"]
+unique_name_in_owner = true
+
+[node name="L" type="Label" parent="Tools/GizmoGroup"]
+text = "Gizmo"
+
+[node name="Grid" type="GridContainer" parent="Tools/GizmoGroup"]
+columns = 2
+
+[node name="MoveButton" type="Button" parent="Tools/GizmoGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("XformGroup")
+tooltip_text = "Move"
+text = "Mov"
+
+[node name="RotateButton" type="Button" parent="Tools/GizmoGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_group = SubResource("XformGroup")
+tooltip_text = "Rotate"
+text = "Rot"
+
+[node name="ScaleButton" type="Button" parent="Tools/GizmoGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+toggle_mode = true
+button_group = SubResource("XformGroup")
+tooltip_text = "Scale"
+text = "Scl"
+
+[node name="SnapButton" type="Button" parent="Tools/GizmoGroup"]
+unique_name_in_owner = true
+toggle_mode = true
+tooltip_text = "Grid snap for move/scale/rotate. Hold Ctrl while transforming to invert."
+text = "Snap"
+
+[node name="S3" type="VSeparator" parent="Tools"]
+
+[node name="OpsGroup" type="VBoxContainer" parent="Tools"]
+unique_name_in_owner = true
+
+[node name="L" type="Label" parent="Tools/OpsGroup"]
+text = "Edit"
+
+[node name="Grid" type="GridContainer" parent="Tools/OpsGroup"]
+columns = 4
+
+[node name="ExtrudeButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Extrude (face or boundary edges)"
+text = "Ext"
+
+[node name="CutHButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Cut (horizontal)"
+text = "Cut─"
+
+[node name="CutVButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Cut (vertical)"
+text = "Cut│"
+
+[node name="DeleteButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Delete faces / dissolve edges"
+text = "Del"
+
+[node name="InvertButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Invert normals (hollow)"
+text = "Inv"
+
+[node name="LoopButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Select edge loop"
+text = "Loop"
+
+[node name="BridgeButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Bridge edges / loops"
+text = "Brg"
+
+[node name="BevelButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Bevel / chamfer selected edges"
+text = "Bvl"
+
+[node name="DisplaceButton" type="Button" parent="Tools/OpsGroup/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(42, 38)
+tooltip_text = "Displace: subdivide a quad face into noisy terrain/rock"
+text = "Disp"
+
+[node name="S4" type="VSeparator" parent="Tools"]
+
+[node name="MatGroup" type="VBoxContainer" parent="Tools"]
+unique_name_in_owner = true
+
+[node name="L" type="Label" parent="Tools/MatGroup"]
+text = "Texture"
+
+[node name="MatRow" type="HBoxContainer" parent="Tools/MatGroup"]
+unique_name_in_owner = true
+
+[node name="ApplyMatButton" type="Button" parent="Tools/MatGroup/MatRow"]
+unique_name_in_owner = true
+tooltip_text = "Apply picked texture to selected faces (or whole object)"
+text = "Apply"
+
+[node name="UVBar" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+
+[node name="UVLabel" type="Label" parent="UVBar"]
+text = "UV  Scale"
+
+[node name="ScaleX" type="SpinBox" parent="UVBar"]
+unique_name_in_owner = true
+min_value = 0.01
+max_value = 64.0
+step = 0.05
+value = 1.0
+
+[node name="ScaleY" type="SpinBox" parent="UVBar"]
+unique_name_in_owner = true
+min_value = 0.01
+max_value = 64.0
+step = 0.05
+value = 1.0
+
+[node name="ShiftLabel" type="Label" parent="UVBar"]
+text = "Shift"
+
+[node name="ShiftX" type="SpinBox" parent="UVBar"]
+unique_name_in_owner = true
+min_value = -64.0
+max_value = 64.0
+step = 0.05
+
+[node name="ShiftY" type="SpinBox" parent="UVBar"]
+unique_name_in_owner = true
+min_value = -64.0
+max_value = 64.0
+step = 0.05
+
+[node name="RotLabel" type="Label" parent="UVBar"]
+text = "Rot"
+
+[node name="RotSpin" type="SpinBox" parent="UVBar"]
+unique_name_in_owner = true
+min_value = -360.0
+max_value = 360.0
+step = 5.0
+suffix = "°"
+
+[node name="OpSep2" type="VSeparator" parent="UVBar"]
+
+[node name="FitButton" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "Fit"
+
+[node name="ResetButton" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "Reset"
+
+[node name="JLeft" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "◄"
+
+[node name="JRight" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "►"
+
+[node name="JTop" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "▲"
+
+[node name="JBottom" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "▼"
+
+[node name="JCenter" type="Button" parent="UVBar"]
+unique_name_in_owner = true
+text = "◆"

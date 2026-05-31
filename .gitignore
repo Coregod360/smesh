@@ -1,0 +1,46 @@
+# --- Claude Code (personal/local settings) ---
+.claude/settings.local.json
+
+# --- Internal planning docs (superpowers skill: plans + specs) ---
+docs/superpowers/
+
+# --- Large media (link to it instead of committing) ---
+*.mp4
+*.mov
+*.webm
+
+# --- Godot 4+ ---
+# Editor import cache & generated data (regenerated on open).
+.godot/
+/android/
+# Auto-generated from translation CSVs.
+*.translation
+
+# --- Godot export output / presets ---
+# export_presets.cfg can contain keystore paths & passwords; un-ignore if you
+# intentionally want to share export targets.
+export.cfg
+export_presets.cfg
+build/
+*.pck
+*.exe
+*.zip
+*.dmg
+*.apk
+*.aab
+
+# --- Godot Mono/C# (unused here, but harmless) ---
+.mono/
+data_*/
+mono_crash.*.json
+
+# --- OS cruft ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editors / IDEs ---
+.idea/
+.vscode/
+*.swp
+*~
